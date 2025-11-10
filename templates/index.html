@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI读书 - 智能书籍重点总结</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 AI读书</h1>
+            <p class="subtitle">输入书籍名称，获取AI生成的重点内容总结</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="bookName" 
+                        placeholder="请输入书籍名称，例如：《人类简史》"
+                        autocomplete="off"
+                    >
+                    <button id="submitBtn" onclick="getBookSummary()">
+                        <span id="btnText">获取重点内容</span>
+                        <span id="btnLoader" class="loader" style="display: none;"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div class="result-header">
+                    <h2 id="resultTitle"></h2>
+                    <button class="copy-btn" onclick="copyToClipboard()" title="复制内容">
+                        📋 复制
+                    </button>
+                </div>
+                <div id="resultContent" class="result-content"></div>
+            </div>
+
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by AI</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
